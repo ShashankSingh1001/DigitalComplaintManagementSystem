@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DigitalComplaintManagement.Api/DigitalComplaintManagement.Api.csproj" />
+    <Project Path="src/DigitalComplaintManagement.Application/DigitalComplaintManagement.Application.csproj" />
+    <Project Path="src/DigitalComplaintManagement.Domain/DigitalComplaintManagement.Domain.csproj" />
+    <Project Path="src/DigitalComplaintManagement.Infrastructure/DigitalComplaintManagement.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DigitalComplaintManagement.IntegrationTests/DigitalComplaintManagement.IntegrationTests.csproj" />
+    <Project Path="tests/DigitalComplaintManagement.UnitTests/DigitalComplaintManagement.UnitTests.csproj" />
+  </Folder>
+</Solution>
