@@ -6,4 +6,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Exceptions\" />
+    <Folder Include="Events\" />
+    <Folder Include="Common\" />
+    <Folder Include="ValueObjects\" />
+  </ItemGroup>
+
 </Project>

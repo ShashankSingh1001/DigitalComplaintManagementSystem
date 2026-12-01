@@ -1,16 +1,30 @@
+
+using DigitalComplaintManagement.Infrastructure;
+using DigitalComplaintManagement.Infrastructure.Persistence.Seeders;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
+
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    if (app.Configuration.GetValue<bool>("SeedDatabase"))
+    {
+        await using var scope =
+            app.Services.CreateAsyncScope();
+
+        var seeder = scope.ServiceProvider
+            .GetRequiredService<DatabaseSeeder>();
+
+        await seeder.SeedAsync();
+    }
+
     app.MapOpenApi();
 }
 
